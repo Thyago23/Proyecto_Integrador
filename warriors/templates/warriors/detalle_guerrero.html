@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es-mx">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ guerrero.get_tipo_display }} - Tipos de Guerreros</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'warriors/css/detalle_guerrero.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">⚔️ Tipos de Guerreros</h1>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'warriors:home' %}" class="nav-link">Inicio</a></li>
+                    <li><a href="{% url 'warriors:registro' %}" class="nav-link">Registro</a></li>
+                    <li><a href="{% url 'warriors:lista_jugadores' %}" class="nav-link">Jugadores</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="warrior-detail">
+        <div class="container">
+            <div class="back-button">
+                <a href="{% url 'warriors:home' %}" class="btn-back">
+                    ← Volver al Inicio
+                </a>
+            </div>
+
+            <div class="warrior-profile">
+                <div class="warrior-avatar">
+                    {% if guerrero.tipo == 'hechicero' %}
+                        <div class="avatar-icon hechicero">🧙‍♂️</div>
+                        <div class="magic-particles"></div>
+                    {% elif guerrero.tipo == 'guerrero' %}
+                        <div class="avatar-icon guerrero">⚔️</div>
+                        <div class="sword-gleam"></div>
+                    {% else %}
+                        <div class="avatar-icon tanque">🛡️</div>
+                        <div class="shield-glow"></div>
+                    {% endif %}
+                </div>
+
+                <div class="warrior-info">
+                    <h1 class="warrior-title">{{ guerrero.get_tipo_display }}</h1>
+                    <p class="warrior-description">{{ guerrero.descripcion }}</p>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <h2 class="stats-title">Estadísticas de Combate</h2>
+                <div class="stats-grid">
+                    <div class="stat-card attack">
+                        <div class="stat-icon">⚔️</div>
+                        <div class="stat-info">
+                            <h3>Ataque</h3>
+                            <div class="stat-bar">
+                                <div class="stat-fill" data-value="{{ guerrero.ataque }}"></div>
+                            </div>
+                            <span class="stat-value">{{ guerrero.ataque }}/25</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card defense">
+                        <div class="stat-icon">🛡️</div>
+                        <div class="stat-info">
+                            <h3>Defensa</h3>
+                            <div class="stat-bar">
+                                <div class="stat-fill" data-value="{{ guerrero.defensa }}"></div>
+                            </div>
+                            <span class="stat-value">{{ guerrero.defensa }}/25</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card magic">
+                        <div class="stat-icon">✨</div>
+                        <div class="stat-info">
+                            <h3>Magia</h3>
+                            <div class="stat-bar">
+                                <div class="stat-fill" data-value="{{ guerrero.magia }}"></div>
+                            </div>
+                            <span class="stat-value">{{ guerrero.magia }}/25</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card health">
+                        <div class="stat-icon">❤️</div>
+                        <div class="stat-info">
+                            <h3>Vida</h3>
+                            <div class="stat-bar">
+                                <div class="stat-fill" data-value="{{ guerrero.vida }}"></div>
+                            </div>
+                            <span class="stat-value">{{ guerrero.vida }}/150</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="abilities-section">
+                <h2 class="abilities-title">Habilidades Especiales</h2>
+                <div class="abilities-grid">
+                    {% if guerrero.tipo == 'hechicero' %}
+                        <div class="ability-card">
+                            <div class="ability-icon">🌟</div>
+                            <h3>Bola de Fuego</h3>
+                            <p>Lanza una poderosa esfera de fuego que causa gran daño mágico.</p>
+                        </div>
+                        <div class="ability-card">
+                            <div class="ability-icon">🛡️</div>
+                            <h3>Escudo Mágico</h3>
+                            <p>Crea una barrera mágica que absorbe el daño entrante.</p>
+                        </div>
+                        <div class="ability-card">
+                            <div class="ability-icon">⚡</div>
+                            <h3>Rayo</h3>
+                            <p>Invoca un rayo que atraviesa múltiples enemigos.</p>
+                        </div>
+                    {% elif guerrero.tipo == 'guerrero' %}
+                        <div class="ability-card">
+                            <div class="ability-icon">⚔️</div>
+                            <h3>Golpe Devastador</h3>
+                            <p>Un ataque físico poderoso que puede romper las defensas enemigas.</p>
+                        </div>
+                        <div class="ability-card">
+                            <div class="ability-icon">🏃‍♂️</div>
+                            <h3>Carga</h3>
+                            <p>Se lanza hacia el enemigo causando daño y aturdimiento.</p>
+                        </div>
+                        <div class="ability-card">
+                            <div class="ability-icon">🩸</div>
+                            <h3>Sed de Sangre</h3>
+                            <p>Aumenta el daño de ataque cuando la vida está baja.</p>
+                        </div>
+                    {% else %}
+                        <div class="ability-card">
+                            <div class="ability-icon">🛡️</div>
+                            <h3>Muro de Acero</h3>
+                            <p>Bloquea todo el daño entrante durante un período corto.</p>
+                        </div>
+                        <div class="ability-card">
+                            <div class="ability-icon">💥</div>
+                            <h3>Contragolpe</h3>
+                            <p>Devuelve parte del daño recibido al atacante.</p>
+                        </div>
+                        <div class="ability-card">
+                            <div class="ability-icon">🔄</div>
+                            <h3>Regeneración</h3>
+                            <p>Recupera vida lentamente durante el combate.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="action-section">
+                <a href="{% url 'warriors:registro' %}" class="btn-primary">
+                    Elegir este Guerrero
+                </a>
+                <a href="{% url 'warriors:home' %}" class="btn-secondary">
+                    Ver Otros Guerreros
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Tipos de Guerreros. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'warriors/js/detalle_guerrero.js' %}"></script>
+</body>
+</html>

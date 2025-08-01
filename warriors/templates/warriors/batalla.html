@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es-mx">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batalla: {{ mi_personaje.nombre_personaje }} vs {{ oponente.nombre_personaje }}</title>
+    {% load static %}
+    {% load mathfilters %}
+    <link rel="stylesheet" href="{% static 'warriors/css/batalla.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">⚔️ Tipos de Guerreros</h1>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'warriors:home' %}" class="nav-link">Inicio</a></li>
+                    <li><a href="{% url 'warriors:lista_jugadores' %}" class="nav-link">Arena</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="battle-page">
+        <div class="container">
+            <div class="battle-header">
+                <h1 class="battle-title">⚔️ Campo de Batalla</h1>
+                <p class="battle-subtitle">¡Que comience el combate épico!</p>
+            </div>
+
+            <div class="battle-arena">
+                <!-- Mi Personaje -->
+                <div class="fighter fighter-left" id="myFighter">
+                    <div class="fighter-info">
+                        <h3 class="fighter-name">{{ mi_personaje.nombre_personaje }}</h3>
+                        <p class="fighter-type">{{ mi_personaje.tipo_guerrero.get_tipo_display }}</p>
+                        <p class="fighter-owner">Tu guerrero</p>
+                    </div>
+                    
+                    <div class="fighter-avatar">
+                        {% if mi_personaje.tipo_guerrero.tipo == 'hechicero' %}
+                            <div class="fighter-icon hechicero" id="myFighterIcon">🧙‍♂️</div>
+                            <div class="fighter-aura hechicero-aura"></div>
+                        {% elif mi_personaje.tipo_guerrero.tipo == 'guerrero' %}
+                            <div class="fighter-icon guerrero" id="myFighterIcon">⚔️</div>
+                            <div class="fighter-aura guerrero-aura"></div>
+                        {% else %}
+                            <div class="fighter-icon tanque" id="myFighterIcon">🛡️</div>
+                            <div class="fighter-aura tanque-aura"></div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="fighter-stats">
+                        <div class="stat-bar-container">
+                            <span class="stat-label">⚔️ Ataque</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill attack" style="width: {{ mi_personaje.tipo_guerrero.ataque|floatformat:0|mul:4 }}%"></div>
+                            </div>
+                            <span class="stat-value">{{ mi_personaje.tipo_guerrero.ataque }}</span>
+                        </div>
+                        <div class="stat-bar-container">
+                            <span class="stat-label">🛡️ Defensa</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill defense" style="width: {{ mi_personaje.tipo_guerrero.defensa|floatformat:0|mul:4 }}%"></div>
+                            </div>
+                            <span class="stat-value">{{ mi_personaje.tipo_guerrero.defensa }}</span>
+                        </div>
+                        <div class="stat-bar-container">
+                            <span class="stat-label">✨ Magia</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill magic" style="width: {{ mi_personaje.tipo_guerrero.magia|floatformat:0|mul:4 }}%"></div>
+                            </div>
+                            <span class="stat-value">{{ mi_personaje.tipo_guerrero.magia }}</span>
+                        </div>
+                        <div class="stat-bar-container">
+                            <span class="stat-label">❤️ Vida</span>
+                            <div class="stat-bar health-bar">
+                                <div class="stat-fill health" id="myHealth" style="width: 100%"></div>
+                            </div>
+                            <span class="stat-value">{{ mi_personaje.tipo_guerrero.vida }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VS Divider -->
+                <div class="vs-divider">
+                    <div class="vs-text">VS</div>
+                    <div class="lightning-effect"></div>
+                </div>
+
+                <!-- Oponente -->
+                <div class="fighter fighter-right" id="opponentFighter">
+                    <div class="fighter-info">
+                        <h3 class="fighter-name">{{ oponente.nombre_personaje }}</h3>
+                        <p class="fighter-type">{{ oponente.tipo_guerrero.get_tipo_display }}</p>
+                        <p class="fighter-owner">{{ oponente.usuario.username }}</p>
+                    </div>
+                    
+                    <div class="fighter-avatar">
+                        {% if oponente.tipo_guerrero.tipo == 'hechicero' %}
+                            <div class="fighter-icon hechicero" id="opponentFighterIcon">🧙‍♂️</div>
+                            <div class="fighter-aura hechicero-aura"></div>
+                        {% elif oponente.tipo_guerrero.tipo == 'guerrero' %}
+                            <div class="fighter-icon guerrero" id="opponentFighterIcon">⚔️</div>
+                            <div class="fighter-aura guerrero-aura"></div>
+                        {% else %}
+                            <div class="fighter-icon tanque" id="opponentFighterIcon">🛡️</div>
+                            <div class="fighter-aura tanque-aura"></div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="fighter-stats">
+                        <div class="stat-bar-container">
+                            <span class="stat-label">⚔️ Ataque</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill attack" style="width: {{ oponente.tipo_guerrero.ataque|floatformat:0|mul:4 }}%"></div>
+                            </div>
+                            <span class="stat-value">{{ oponente.tipo_guerrero.ataque }}</span>
+                        </div>
+                        <div class="stat-bar-container">
+                            <span class="stat-label">🛡️ Defensa</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill defense" style="width: {{ oponente.tipo_guerrero.defensa|floatformat:0|mul:4 }}%"></div>
+                            </div>
+                            <span class="stat-value">{{ oponente.tipo_guerrero.defensa }}</span>
+                        </div>
+                        <div class="stat-bar-container">
+                            <span class="stat-label">✨ Magia</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill magic" style="width: {{ oponente.tipo_guerrero.magia|floatformat:0|mul:4 }}%"></div>
+                            </div>
+                            <span class="stat-value">{{ oponente.tipo_guerrero.magia }}</span>
+                        </div>
+                        <div class="stat-bar-container">
+                            <span class="stat-label">❤️ Vida</span>
+                            <div class="stat-bar health-bar">
+                                <div class="stat-fill health" id="opponentHealth" style="width: 100%"></div>
+                            </div>
+                            <span class="stat-value">{{ oponente.tipo_guerrero.vida }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Battle Log -->
+            <div class="battle-log" id="battleLog">
+                <h3>📜 Registro de Batalla</h3>
+                <div class="log-content" id="logContent">
+                    <p class="log-entry">Los guerreros se preparan para el combate...</p>
+                </div>
+            </div>
+
+            <!-- Battle Controls -->
+            <div class="battle-controls">
+                <button class="btn-battle-start" id="startBattleBtn">
+                    ⚔️ Iniciar Batalla
+                </button>
+                <a href="{% url 'warriors:lista_jugadores' %}" class="btn-back-arena">
+                    ← Volver a la Arena
+                </a>
+            </div>
+
+            <!-- Battle Result Modal (Hidden) -->
+            <div class="battle-result-modal" id="battleResultModal" style="display: none;">
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="result-icon" id="resultIcon"></div>
+                        <h2 class="result-title" id="resultTitle"></h2>
+                        <p class="result-message" id="resultMessage"></p>
+                        <div class="result-stats" id="resultStats"></div>
+                        <div class="modal-actions">
+                            <a href="{% url 'warriors:lista_jugadores' %}" class="btn-continue">Continuar</a>
+                            <button class="btn-battle-again" id="battleAgainBtn">Nueva Batalla</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden form for battle submission -->
+        <form id="battleForm" method="post" action="{% url 'warriors:resultado_batalla' %}" style="display: none;">
+            {% csrf_token %}
+            <input type="hidden" name="mi_personaje_id" value="{{ mi_personaje.id }}">
+            <input type="hidden" name="oponente_id" value="{{ oponente.id }}">
+        </form>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Tipos de Guerreros. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'warriors/js/batalla.js' %}"></script>
+</body>
+</html>

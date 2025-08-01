@@ -1,0 +1,38 @@
+[
+  {
+    "model": "warriors.tipoguerrero",
+    "pk": 1,
+    "fields": {
+      "tipo": "hechicero",
+      "descripcion": "Los hechiceros dominan las artes mágicas y pueden lanzar poderosos hechizos para derrotar a sus enemigos.",
+      "ataque": 15,
+      "defensa": 5,
+      "magia": 20,
+      "vida": 80
+    }
+  },
+  {
+    "model": "warriors.tipoguerrero",
+    "pk": 2,
+    "fields": {
+      "tipo": "guerrero",
+      "descripcion": "Los guerreros son expertos en combate cuerpo a cuerpo, con gran fuerza y habilidades de combate.",
+      "ataque": 20,
+      "defensa": 15,
+      "magia": 5,
+      "vida": 120
+    }
+  },
+  {
+    "model": "warriors.tipoguerrero",
+    "pk": 3,
+    "fields": {
+      "tipo": "tanque",
+      "descripcion": "Los tanques son especialistas en defensa, capaces de absorber enormes cantidades de daño.",
+      "ataque": 10,
+      "defensa": 25,
+      "magia": 10,
+      "vida": 150
+    }
+  }
+]

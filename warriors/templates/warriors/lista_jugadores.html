@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es-mx">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena de Combate - Tipos de Guerreros</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'warriors/css/lista_jugadores.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">⚔️ Tipos de Guerreros</h1>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'warriors:home' %}" class="nav-link">Inicio</a></li>
+                    <li><a href="{% url 'warriors:registro' %}" class="nav-link">Registro</a></li>
+                    <li><a href="{% url 'warriors:lista_jugadores' %}" class="nav-link active">Arena</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="arena-page">
+        <div class="container">
+            <div class="arena-header">
+                <h1 class="page-title">⚔️ Arena de Combate</h1>
+                <p class="page-subtitle">Elige tu oponente y demuestra tu valor en batalla</p>
+            </div>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if mi_personaje %}
+                <div class="my-character-section">
+                    <h2 class="section-title">Tu Guerrero</h2>
+                    <div class="my-character-card">
+                        <div class="character-avatar">
+                            {% if mi_personaje.tipo_guerrero.tipo == 'hechicero' %}
+                                <div class="character-icon hechicero">🧙‍♂️</div>
+                                <div class="character-aura hechicero-aura"></div>
+                            {% elif mi_personaje.tipo_guerrero.tipo == 'guerrero' %}
+                                <div class="character-icon guerrero">⚔️</div>
+                                <div class="character-aura guerrero-aura"></div>
+                            {% else %}
+                                <div class="character-icon tanque">🛡️</div>
+                                <div class="character-aura tanque-aura"></div>
+                            {% endif %}
+                        </div>
+                        <div class="character-info">
+                            <h3 class="character-name">{{ mi_personaje.nombre_personaje }}</h3>
+                            <p class="character-type">{{ mi_personaje.tipo_guerrero.get_tipo_display }}</p>
+                            <div class="character-stats">
+                                <div class="stat-mini">
+                                    <span class="stat-icon">⚔️</span>
+                                    <span class="stat-value">{{ mi_personaje.tipo_guerrero.ataque }}</span>
+                                </div>
+                                <div class="stat-mini">
+                                    <span class="stat-icon">🛡️</span>
+                                    <span class="stat-value">{{ mi_personaje.tipo_guerrero.defensa }}</span>
+                                </div>
+                                <div class="stat-mini">
+                                    <span class="stat-icon">✨</span>
+                                    <span class="stat-value">{{ mi_personaje.tipo_guerrero.magia }}</span>
+                                </div>
+                                <div class="stat-mini">
+                                    <span class="stat-icon">❤️</span>
+                                    <span class="stat-value">{{ mi_personaje.tipo_guerrero.vida }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="character-status">
+                            <div class="status-indicator ready">Listo para Combate</div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="no-character-section">
+                    <div class="no-character-card">
+                        <div class="no-character-icon">⚰️</div>
+                        <h3>No tienes un personaje</h3>
+                        <p>Debes crear un personaje antes de poder participar en batallas</p>
+                        <a href="{% url 'warriors:registro' %}" class="btn-create-character">Crear Personaje</a>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="opponents-section">
+                <h2 class="section-title">Oponentes Disponibles</h2>
+                
+                {% if personajes %}
+                    <div class="filter-controls">
+                        <button class="filter-btn active" data-filter="all">Todos</button>
+                        <button class="filter-btn" data-filter="hechicero">🧙‍♂️ Hechiceros</button>
+                        <button class="filter-btn" data-filter="guerrero">⚔️ Guerreros</button>
+                        <button class="filter-btn" data-filter="tanque">🛡️ Tanques</button>
+                    </div>
+
+                    <div class="opponents-grid">
+                        {% for personaje in personajes %}
+                            {% if personaje != mi_personaje %}
+                                <div class="opponent-card" data-type="{{ personaje.tipo_guerrero.tipo }}">
+                                    <div class="opponent-avatar">
+                                        {% if personaje.tipo_guerrero.tipo == 'hechicero' %}
+                                            <div class="opponent-icon hechicero">🧙‍♂️</div>
+                                        {% elif personaje.tipo_guerrero.tipo == 'guerrero' %}
+                                            <div class="opponent-icon guerrero">⚔️</div>
+                                        {% else %}
+                                            <div class="opponent-icon tanque">🛡️</div>
+                                        {% endif %}
+                                        <div class="power-level">
+                                            Poder: {{ personaje.tipo_guerrero.ataque|add:personaje.tipo_guerrero.defensa|add:personaje.tipo_guerrero.magia }}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="opponent-info">
+                                        <h4 class="opponent-name">{{ personaje.nombre_personaje }}</h4>
+                                        <p class="opponent-type">{{ personaje.tipo_guerrero.get_tipo_display }}</p>
+                                        <p class="opponent-owner">por {{ personaje.usuario.username }}</p>
+                                        
+                                        <div class="opponent-stats">
+                                            <div class="stat-mini">
+                                                <span class="stat-icon">⚔️</span>
+                                                <span class="stat-value">{{ personaje.tipo_guerrero.ataque }}</span>
+                                            </div>
+                                            <div class="stat-mini">
+                                                <span class="stat-icon">🛡️</span>
+                                                <span class="stat-value">{{ personaje.tipo_guerrero.defensa }}</span>
+                                            </div>
+                                            <div class="stat-mini">
+                                                <span class="stat-icon">✨</span>
+                                                <span class="stat-value">{{ personaje.tipo_guerrero.magia }}</span>
+                                            </div>
+                                            <div class="stat-mini">
+                                                <span class="stat-icon">❤️</span>
+                                                <span class="stat-value">{{ personaje.tipo_guerrero.vida }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="opponent-actions">
+                                        {% if mi_personaje %}
+                                            <a href="{% url 'warriors:batalla' personaje.id %}" class="btn-battle">
+                                                ⚔️ Desafiar
+                                            </a>
+                                        {% else %}
+                                            <button class="btn-battle disabled" disabled>
+                                                Necesitas un personaje
+                                            </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="no-opponents">
+                        <div class="no-opponents-icon">👻</div>
+                        <h3>No hay oponentes disponibles</h3>
+                        <p>Sé el primero en registrarte y crear un personaje</p>
+                        <a href="{% url 'warriors:registro' %}" class="btn-register">Registrarse</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Tipos de Guerreros. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'warriors/js/lista_jugadores.js' %}"></script>
+</body>
+</html>

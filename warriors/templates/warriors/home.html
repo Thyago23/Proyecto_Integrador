@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es-mx">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Guerreros - Inicio</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'warriors/css/home.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">⚔️ Tipos de Guerreros</h1>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'warriors:home' %}" class="nav-link">Inicio</a></li>
+                    <li><a href="{% url 'warriors:registro' %}" class="nav-link">Registro</a></li>
+                    <li><a href="{% url 'warriors:lista_jugadores' %}" class="nav-link">Jugadores</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Bienvenido al Mundo de los Guerreros</h1>
+                <p class="hero-subtitle">Elige tu destino y conviértete en leyenda</p>
+            </div>
+        </section>
+
+        <section class="warriors-section">
+            <div class="container">
+                <h2 class="section-title">Tipos de Guerreros</h2>
+                <div class="warriors-grid">
+                    <div class="warrior-card" data-warrior="hechicero">
+                        <div class="warrior-icon">🧙‍♂️</div>
+                        <h3 class="warrior-name">Hechicero</h3>
+                        <p class="warrior-description">Maestro de las artes mágicas</p>
+                        <a href="{% url 'warriors:detalle_guerrero' 'hechicero' %}" class="warrior-btn">Ver Detalles</a>
+                    </div>
+
+                    <div class="warrior-card" data-warrior="guerrero">
+                        <div class="warrior-icon">⚔️</div>
+                        <h3 class="warrior-name">Guerrero</h3>
+                        <p class="warrior-description">Experto en combate cuerpo a cuerpo</p>
+                        <a href="{% url 'warriors:detalle_guerrero' 'guerrero' %}" class="warrior-btn">Ver Detalles</a>
+                    </div>
+
+                    <div class="warrior-card" data-warrior="tanque">
+                        <div class="warrior-icon">🛡️</div>
+                        <h3 class="warrior-name">Tanque</h3>
+                        <p class="warrior-description">Defensor inquebrantable</p>
+                        <a href="{% url 'warriors:detalle_guerrero' 'tanque' %}" class="warrior-btn">Ver Detalles</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="container">
+                <h2 class="section-title">Acerca de Nosotros</h2>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>🎯 Qué Ofrecemos</h3>
+                        <p>Sumérgete en un mundo épico donde puedes crear tu propio guerrero, elegir entre diferentes clases y enfrentarte a otros jugadores en batallas emocionantes. Cada tipo de guerrero tiene habilidades únicas que definen tu estilo de juego.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>👥 Nuestro Equipo</h3>
+                        <p>Somos un equipo apasionado de desarrolladores y gamers que creemos en la importancia de la estrategia, la diversión y la competencia sana. Nuestro objetivo es crear experiencias de juego memorables para todos.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>📞 Contáctanos</h3>
+                        <p>¿Tienes preguntas, sugerencias o quieres reportar un problema? Estamos aquí para ayudarte. Envíanos un mensaje a <strong>contacto@tiposguerreros.com</strong> o síguenos en nuestras redes sociales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Tipos de Guerreros. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'warriors/js/home.js' %}"></script>
+</body>
+</html>

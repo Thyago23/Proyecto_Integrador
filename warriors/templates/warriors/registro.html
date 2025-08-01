@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es-mx">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Tipos de Guerreros</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'warriors/css/registro.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">⚔️ Tipos de Guerreros</h1>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'warriors:home' %}" class="nav-link">Inicio</a></li>
+                    <li><a href="{% url 'warriors:registro' %}" class="nav-link active">Registro</a></li>
+                    <li><a href="{% url 'warriors:lista_jugadores' %}" class="nav-link">Jugadores</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="registration-page">
+        <div class="container">
+            <div class="back-button">
+                <a href="{% url 'warriors:home' %}" class="btn-back">
+                    ← Volver al Inicio
+                </a>
+            </div>
+
+            <div class="registration-container">
+                <div class="registration-header">
+                    <h1 class="page-title">Únete a la Batalla</h1>
+                    <p class="page-subtitle">Crea tu cuenta y elige tu destino como guerrero</p>
+                </div>
+
+                {% if messages %}
+                    <div class="messages">
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="post" class="registration-form" id="registrationForm">
+                    {% csrf_token %}
+                    
+                    <div class="form-section">
+                        <h3 class="section-title">📝 Información Personal</h3>
+                        
+                        <div class="form-group">
+                            <label for="nombre_usuario" class="form-label">Nombre de Usuario</label>
+                            <input type="text" id="nombre_usuario" name="nombre_usuario" class="form-input" required>
+                            <div class="input-underline"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" class="form-input" required>
+                            <div class="input-underline"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" id="password" name="password" class="form-input" required>
+                            <div class="input-underline"></div>
+                            <div class="password-strength" id="passwordStrength"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">⚔️ Configuración del Personaje</h3>
+                        
+                        <div class="form-group">
+                            <label for="nombre_personaje" class="form-label">Nombre del Personaje</label>
+                            <input type="text" id="nombre_personaje" name="nombre_personaje" class="form-input" required>
+                            <div class="input-underline"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tipo de Guerrero</label>
+                            <div class="warrior-selection">
+                                {% for tipo in tipos_guerrero %}
+                                    <div class="warrior-option" data-type="{{ tipo.tipo }}">
+                                        <input type="radio" id="tipo_{{ tipo.id }}" name="tipo_guerrero" value="{{ tipo.id }}" required>
+                                        <label for="tipo_{{ tipo.id }}" class="warrior-card">
+                                            <div class="warrior-visual">
+                                                {% if tipo.tipo == 'hechicero' %}
+                                                    <div class="warrior-icon">🧙‍♂️</div>
+                                                {% elif tipo.tipo == 'guerrero' %}
+                                                    <div class="warrior-icon">⚔️</div>
+                                                {% else %}
+                                                    <div class="warrior-icon">🛡️</div>
+                                                {% endif %}
+                                            </div>
+                                            <div class="warrior-info">
+                                                <h4 class="warrior-name">{{ tipo.get_tipo_display }}</h4>
+                                                <p class="warrior-desc">{{ tipo.descripcion|truncatewords:10 }}</p>
+                                                <div class="warrior-stats">
+                                                    <span class="stat">⚔️ {{ tipo.ataque }}</span>
+                                                    <span class="stat">🛡️ {{ tipo.defensa }}</span>
+                                                    <span class="stat">✨ {{ tipo.magia }}</span>
+                                                    <span class="stat">❤️ {{ tipo.vida }}</span>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <span class="btn-text">Crear Guerrero</span>
+                            <span class="btn-loading" style="display: none;">Creando...</span>
+                        </button>
+                        <a href="{% url 'warriors:home' %}" class="btn-cancel">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Tipos de Guerreros. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'warriors/js/registro.js' %}"></script>
+</body>
+</html>
